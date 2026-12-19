@@ -1,0 +1,21 @@
+# Secrets and local data. Never commit these.
+.env
+instance/
+*.db
+
+# Trained models are large binaries; distribute them separately
+*.pkl
+*.pt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

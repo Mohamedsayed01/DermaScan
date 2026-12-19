@@ -1,0 +1,74 @@
+{
+  "disclaimer": "DermaScan is an AI screening assistant. It is not a medical diagnostic tool and does not replace a qualified dermatologist. Consult a doctor about any skin concern.",
+  "conditions": [
+    {
+      "label": "Acne",
+      "label_ar": "حب الشباب",
+      "slug": "acne",
+      "icon": "fa-circle-dot",
+      "summary": "A common condition where hair follicles clog with oil and dead skin cells, causing spots, blackheads and inflammation.",
+      "description": "Acne is a common skin condition where hair follicles become clogged with oil and dead skin cells. It often appears as spots, blackheads or inflamed bumps on the face, chest or back.",
+      "description_ar": "حب الشباب حالة جلدية شائعة تنسد فيها بصيلات الشعر بالزيوت والخلايا الميتة، فتظهر على شكل بثور ورؤوس سوداء وانتفاخات ملتهبة. وغالبًا ما يظهر على الوجه أو الصدر أو الظهر.",
+      "recommendations": [
+        "Wash the affected area gently, twice a day, with a mild cleanser.",
+        "Avoid touching, squeezing or picking the skin.",
+        "Choose oil-free, non-comedogenic skincare and makeup.",
+        "Keep hair, pillowcases and phone screens clean.",
+        "Keep a regular sleep routine and a balanced diet."
+      ],
+      "recommendations_ar": [
+        "اغسل المنطقة المصابة بلطف مرتين يوميًا بمنظف خفيف.",
+        "تجنّب لمس الجلد أو عصره أو العبث به.",
+        "اختر مستحضرات العناية ومستحضرات التجميل الخالية من الزيوت وغير المسببة للانسداد.",
+        "حافظ على نظافة الشعر وأغطية الوسادة وشاشة الهاتف.",
+        "التزم بروتين نوم منتظم ونظام غذائي متوازن."
+      ]
+    },
+    {
+      "label": "Eczema",
+      "label_ar": "الأكزيما",
+      "slug": "eczema",
+      "icon": "fa-droplet",
+      "summary": "A chronic condition that causes dry, itchy, inflamed skin and can flare up over time.",
+      "description": "Eczema (atopic dermatitis) is a long-term condition that makes the skin dry, itchy and inflamed. Symptoms often come and go in flares.",
+      "description_ar": "الأكزيما (التهاب الجلد التأتبي) حالة مزمنة تجعل الجلد جافًا ومتهيجًا ومحكًّا. وتأتي الأعراض غالبًا في نوبات تتكرر مع الوقت.",
+      "recommendations": [
+        "Moisturise regularly, ideally after bathing while the skin is still damp.",
+        "Use lukewarm water and keep showers short.",
+        "Avoid known irritants such as harsh soaps, strong fragrances and rough fabrics.",
+        "Keep nails short and try not to scratch.",
+        "Note possible flare-up triggers in a diary to discuss with a doctor."
+      ],
+      "recommendations_ar": [
+        "رطّب الجلد بانتظام، ويفضل بعد الاستحمام وهو ما زال رطبًا.",
+        "استخدم ماءً فاترًا واجعل مدة الاستحمام قصيرة.",
+        "تجنّب المهيجات المعروفة مثل الصابون القاسي والعطور القوية والأقمشة الخشنة.",
+        "قلّم أظافرك بانتظام وحاول ألا تحك الجلد.",
+        "دوّن محفزات النوبات المحتملة في مفكرة لمناقشتها مع الطبيب."
+      ]
+    },
+    {
+      "label": "Psoriasis",
+      "label_ar": "الصدفية",
+      "slug": "psoriasis",
+      "icon": "fa-layer-group",
+      "summary": "A chronic immune-related condition that causes thick, scaly, red patches on the skin.",
+      "description": "Psoriasis is a long-term immune-related condition that speeds up skin-cell turnover. It typically causes thick, red patches covered with silvery scales.",
+      "description_ar": "الصدفية حالة مزمنة مرتبطة بالجهاز المناعي تسرّع تجدد خلايا الجلد. وتظهر عادةً على شكل بقع سميكة حمراء مغطاة بقشور فضية.",
+      "recommendations": [
+        "Keep the skin moisturised to reduce dryness and scaling.",
+        "Protect the skin from cuts, scratches and sunburn, which can trigger flares.",
+        "Manage stress with regular sleep, exercise and relaxation.",
+        "Limit alcohol and avoid smoking, both linked to more severe symptoms.",
+        "Ask a dermatologist about a suitable plan before starting any treatment."
+      ],
+      "recommendations_ar": [
+        "حافظ على رطوبة الجلد لتقليل الجفاف وتقشّر الجلد.",
+        "احمِ الجلد من الجروح والخدوش وحروق الشمس، فقد تحفّز النوبات.",
+        "اهتم بإدارة التوتر بالنوم المنتظم والرياضة والاسترخاء.",
+        "قلّل من الكحول وتجنّب التدخين، فكلاهما مرتبط بأعراض أشد.",
+        "استشر طبيب الجلدية حول خطة مناسبة قبل بدء أي علاج."
+      ]
+    }
+  ]
+}

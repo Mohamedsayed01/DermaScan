@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}About · DermaScan{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <span class="kicker" data-i18n="About DermaScan">About DermaScan</span>
+    <h1 data-i18n-html="Technology that helps you<br>understand your skin.">Technology that helps you<br>understand your skin.</h1>
+    <p class="lead" data-i18n="DermaScan is a web-based screening assistant. It turns a photo of your skin into a clear first impression, an honest confidence level, and general guidance, in a way that respects your privacy.">DermaScan is a web-based screening assistant. It turns a photo of your skin into a clear first impression, an honest confidence level, and general guidance, in a way that respects your privacy.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="card-grid three">
+      <article class="card reveal">
+        <span class="icon-tile"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span>
+        <h3 data-i18n="Our mission">Our mission</h3>
+        <p data-i18n="Make a first look at skin changes simple, clear and private, so people know when and how to seek professional care.">Make a first look at skin changes simple, clear and private, so people know when and how to seek professional care.</p>
+      </article>
+      <article class="card reveal">
+        <span class="icon-tile"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
+        <h3 data-i18n="Our principle">Our principle</h3>
+        <p data-i18n="Be honest about what a screening tool can and cannot do. Uncertainty is shown, never hidden.">Be honest about what a screening tool can and cannot do. Uncertainty is shown, never hidden.</p>
+      </article>
+      <article class="card reveal">
+        <span class="icon-tile"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>
+        <h3 data-i18n="Our promise">Our promise</h3>
+        <p data-i18n="Photos are never stored. Accounts and history stay under your control, and you can delete them at any time.">Photos are never stored. Accounts and history stay under your control, and you can delete them at any time.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container split">
+    <div class="split-copy reveal">
+      <span class="kicker" data-i18n="How it works">How it works</span>
+      <h2 data-i18n="A simple pipeline, designed with care">A simple pipeline, designed with care</h2>
+      <p data-i18n="Every photo goes through the same steps. Each one is there to protect the quality of the result and your privacy.">Every photo goes through the same steps. Each one is there to protect the quality of the result and your privacy.</p>
+    </div>
+    <ol class="check-list numbered reveal">
+      <li data-i18n-html="<strong>Validation.</strong> The file type, size and content are checked on the server."><strong>Validation.</strong> The file type, size and content are checked on the server.</li>
+      <li data-i18n-html="<strong>In-memory processing.</strong> The image is prepared for analysis without being written to disk."><strong>In-memory processing.</strong> The image is prepared for analysis without being written to disk.</li>
+      <li data-i18n-html="<strong>Analysis.</strong> A trained model estimates what the image most resembles."><strong>Analysis.</strong> A trained model estimates what the image most resembles.</li>
+      <li data-i18n-html="<strong>Confidence check.</strong> Results below our reliability threshold are flagged as uncertain."><strong>Confidence check.</strong> Results below our reliability threshold are flagged as uncertain.</li>
+      <li data-i18n-html="<strong>Guidance.</strong> You receive general, non-prescriptive advice and a reminder to consult a doctor."><strong>Guidance.</strong> You receive general, non-prescriptive advice and a reminder to consult a doctor.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker" data-i18n="What we cover">What we cover</span>
+      <h2 data-i18n="A focused scope, on purpose">A focused scope, on purpose</h2>
+      <p data-i18n="DermaScan supports a limited set of common skin appearances. That focus keeps results more meaningful, and it makes our limits easy to explain.">DermaScan supports a limited set of common skin appearances. That focus keeps results more meaningful, and it makes our limits easy to explain.</p>
+    </div>
+    <div class="bento">
+      <article class="card bento-card bento-sm reveal">
+        <span class="icon-tile"><i class="fa-solid fa-image" aria-hidden="true"></i></span>
+        <h3 data-i18n="Clear photos">Clear photos</h3>
+        <p data-i18n="JPEG and PNG images up to 5 MB, checked by content rather than by file name.">JPEG and PNG images up to 5 MB, checked by content rather than by file name.</p>
+      </article>
+      <article class="card bento-card bento-sm reveal">
+        <span class="icon-tile"><i class="fa-solid fa-user-lock" aria-hidden="true"></i></span>
+        <h3 data-i18n="Private accounts">Private accounts</h3>
+        <p data-i18n="Secure sign-in, a personal profile, and a history you can review or erase.">Secure sign-in, a personal profile, and a history you can review or erase.</p>
+      </article>
+      <article class="card bento-card bento-lg reveal">
+        <span class="icon-tile"><i class="fa-solid fa-hand-holding-medical" aria-hidden="true"></i></span>
+        <h3 data-i18n="Guidance, not treatment">Guidance, not treatment</h3>
+        <p data-i18n="We share general lifestyle advice only. We never prescribe medication, propose treatment plans, or promise results.">We share general lifestyle advice only. We never prescribe medication, propose treatment plans, or promise results.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="disclaimer-band reveal">
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+      <div>
+        <strong data-i18n="Medical limitations">Medical limitations</strong>
+        <ul class="check-list tight">
+          <li data-i18n="DermaScan is not a medical device and does not diagnose disease.">DermaScan is not a medical device and does not diagnose disease.</li>
+          <li data-i18n="Results depend on photo quality, lighting and framing, and can be wrong.">Results depend on photo quality, lighting and framing, and can be wrong.</li>
+          <li data-i18n="It only covers the scope it was built for. Other concerns need a professional assessment.">It only covers the scope it was built for. Other concerns need a professional assessment.</li>
+          <li data-i18n="It is not a substitute for a consultation with a qualified dermatologist or doctor.">It is not a substitute for a consultation with a qualified dermatologist or doctor.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container section-tight">
+  <div class="cta-band reveal">
+    <span class="kicker kicker-light" data-i18n="Try it">Try it</span>
+    <h2 data-i18n="See for yourself">See for yourself</h2>
+    <p data-i18n="Create a free account and screen your first photo in under a minute.">Create a free account and screen your first photo in under a minute.</p>
+    <div class="cta-actions">
+      <a class="btn btn-light btn-lg" href="{{ url_for('analyze') }}" data-i18n="Analyze your skin">Analyze your skin</a>
+      <a class="btn btn-ghost-light btn-lg" href="{{ url_for('how_it_works') }}" data-i18n="How It Works">How It Works</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}How It Works · DermaScan{% endblock %}
+{% block content %}
+{% set pct = (threshold * 100) | round | int %}
+
+<section class="page-hero">
+  <div class="container">
+    <span class="kicker" data-i18n="How it works">How it works</span>
+    <h1 data-i18n-html="From a photo to a clear<br>first impression.">From a photo to a clear<br>first impression.</h1>
+    <p class="lead" data-i18n="Here is exactly what happens when you upload an image, what the result means, and how we protect your privacy along the way.">Here is exactly what happens when you upload an image, what the result means, and how we protect your privacy along the way.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <ol class="timeline">
+      <li class="timeline-item reveal">
+        <span class="timeline-dot"><i class="fa-solid fa-image" aria-hidden="true"></i></span>
+        <div class="card">
+          <h3 data-i18n="1. Upload">1. Upload</h3>
+          <p data-i18n="Drag and drop a JPEG or PNG, or browse your files. Images up to 5 MB are accepted, and the file type is checked from the file's content, not its name.">Drag and drop a JPEG or PNG, or browse your files. Images up to 5 MB are accepted, and the file type is checked from the file's content, not its name.</p>
+        </div>
+      </li>
+      <li class="timeline-item reveal">
+        <span class="timeline-dot"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+        <div class="card">
+          <h3 data-i18n="2. Checks">2. Checks</h3>
+          <p data-i18n="The server confirms the file is a real, readable image. Anything else is rejected with a clear message before analysis begins.">The server confirms the file is a real, readable image. Anything else is rejected with a clear message before analysis begins.</p>
+        </div>
+      </li>
+      <li class="timeline-item reveal">
+        <span class="timeline-dot"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
+        <div class="card">
+          <h3 data-i18n="3. Analysis">3. Analysis</h3>
+          <p data-i18n="The image is prepared in memory and passed to a trained model, which estimates what the photo most resembles. Nothing is written to disk.">The image is prepared in memory and passed to a trained model, which estimates what the photo most resembles. Nothing is written to disk.</p>
+        </div>
+      </li>
+      <li class="timeline-item reveal">
+        <span class="timeline-dot"><i class="fa-solid fa-gauge" aria-hidden="true"></i></span>
+        <div class="card">
+          <h3 data-i18n="4. Confidence">4. Confidence</h3>
+          <p data-i18n="Confidence is the model's certainty in its top answer. Results below our reliability threshold are shown as uncertain, with no conclusion.">Confidence is the model's certainty in its top answer. Results below our reliability threshold are shown as uncertain, with no conclusion.</p>
+          <div class="table-wrap">
+            <table class="info-table">
+              <thead><tr><th scope="col" data-i18n="Confidence">Confidence</th><th scope="col" data-i18n="What you see">What you see</th></tr></thead>
+              <tbody>
+                <tr><td data-i18n="At or above {pct}%" data-i18n-args='{"pct": {{ pct }}}'>At or above {{ pct }}%</td><td data-i18n="A preliminary result, with general guidance.">A preliminary result, with general guidance.</td></tr>
+                <tr><td data-i18n="Below {pct}%" data-i18n-args='{"pct": {{ pct }}}'>Below {{ pct }}%</td><td data-i18n="An uncertain result. We recommend a clearer photo or a doctor's opinion.">An uncertain result. We recommend a clearer photo or a doctor's opinion.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </li>
+      <li class="timeline-item reveal">
+        <span class="timeline-dot"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span>
+        <div class="card">
+          <h3 data-i18n="5. Guidance">5. Guidance</h3>
+          <p data-i18n="You receive general lifestyle advice. Recommendations never include prescriptions, treatment plans or guaranteed outcomes, and always point you back to a qualified doctor.">You receive general lifestyle advice. Recommendations never include prescriptions, treatment plans or guaranteed outcomes, and always point you back to a qualified doctor.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker" data-i18n="Your privacy">Your privacy</span>
+      <h2 data-i18n="What happens to your photo">What happens to your photo</h2>
+      <p data-i18n="We designed the pipeline so your image is only used for the analysis itself.">We designed the pipeline so your image is only used for the analysis itself.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="info-table lg">
+        <thead><tr><th scope="col" data-i18n="Stage">Stage</th><th scope="col" data-i18n="Stored?">Stored?</th><th scope="col" data-i18n="Notes">Notes</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="Your photo">Your photo</td><td><span class="pill pill-no" data-i18n="Never">Never</span></td><td data-i18n="Processed in memory and discarded after the analysis.">Processed in memory and discarded after the analysis.</td></tr>
+          <tr><td data-i18n="Result and confidence">Result and confidence</td><td><span class="pill pill-yes" data-i18n="Yes, in your history">Yes, in your history</span></td><td data-i18n="You can review or delete them from your profile.">You can review or delete them from your profile.</td></tr>
+          <tr><td data-i18n="Basic image details">Basic image details</td><td><span class="pill pill-yes" data-i18n="Yes, in your history">Yes, in your history</span></td><td data-i18n="Width, height and file size only. No image content.">Width, height and file size only. No image content.</td></tr>
+          <tr><td data-i18n="Account details">Account details</td><td><span class="pill pill-yes" data-i18n="Yes">Yes</span></td><td data-i18n="Name and email, used to sign you in. Deleted with your account.">Name and email, used to sign you in. Deleted with your account.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="disclaimer-band reveal">
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+      <div>
+        <strong data-i18n="Remember">Remember</strong>
+        <p data-i18n="DermaScan gives a first impression, not a diagnosis. If a skin change worries you, or it changes, spreads, bleeds or hurts, see a doctor.">DermaScan gives a first impression, not a diagnosis. If a skin change worries you, or it changes, spreads, bleeds or hurts, see a doctor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container section-tight">
+  <div class="cta-band reveal">
+    <span class="kicker kicker-light" data-i18n="Try it">Try it</span>
+    <h2 data-i18n="Screen your first photo">Screen your first photo</h2>
+    <p data-i18n="It takes less than a minute. You will need a free account to get started.">It takes less than a minute. You will need a free account to get started.</p>
+    <div class="cta-actions">
+      <a class="btn btn-light btn-lg" href="{{ url_for('analyze') }}" data-i18n="Analyze your skin">Analyze your skin</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

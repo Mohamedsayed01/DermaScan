@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}My Profile · DermaScan{% endblock %}
+{% block content %}
+<div id="profile-root" class="container profile-page">
+  <header class="profile-head reveal">
+    <div class="avatar" id="profile-initials" aria-hidden="true">&middot;</div>
+    <div>
+      <h1 id="profile-name" data-i18n="Loading…">Loading…</h1>
+      <p class="muted" id="profile-email"></p>
+      <p class="muted small"><span data-i18n="Member since">Member since</span> <span id="profile-created">&ndash;</span> &middot; <span data-i18n="Last log in">Last log in</span> <span id="profile-last-login">&ndash;</span></p>
+    </div>
+  </header>
+
+  <section class="stat-grid reveal" data-i18n-aria-label="Summary" aria-label="Summary">
+    <div class="card stat"><span class="stat-label" data-i18n="Total analyses">Total analyses</span><strong id="stat-total">&ndash;</strong></div>
+    <div class="card stat"><span class="stat-label" data-i18n="Confident results">Confident results</span><strong id="stat-confident">&ndash;</strong></div>
+    <div class="card stat"><span class="stat-label" data-i18n="Uncertain results">Uncertain results</span><strong id="stat-low">&ndash;</strong></div>
+    <div class="card stat"><span class="stat-label" data-i18n="Most frequent">Most frequent</span><strong id="stat-top">&ndash;</strong></div>
+    <div class="card stat"><span class="stat-label" data-i18n="Average confidence">Average confidence</span><strong id="stat-avg">&ndash;</strong></div>
+  </section>
+
+  <section class="card history-card reveal" aria-labelledby="history-title">
+    <div class="history-head">
+      <div>
+        <h2 id="history-title" data-i18n="Prediction history">Prediction history</h2>
+        <p class="muted" id="history-count">&ndash;</p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="clear-history-btn"><i class="fa-solid fa-broom" aria-hidden="true"></i> <span data-i18n="Clear history">Clear history</span></button>
+    </div>
+    <div id="history-feedback" class="alert alert-error hidden" role="alert"></div>
+
+    <div class="table-wrap">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="Date">Date</th>
+            <th scope="col" data-i18n="Result">Result</th>
+            <th scope="col" data-i18n="Confidence">Confidence</th>
+            <th scope="col" data-i18n="Image">Image</th>
+            <th scope="col"><span class="sr-only" data-i18n="Actions">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+    </div>
+    <p id="history-empty" class="empty-state hidden"><span data-i18n="No analyses yet.">No analyses yet.</span> <a href="{{ url_for('analyze') }}" data-i18n="Analyze your first image">Analyze your first image</a>.</p>
+
+    <nav class="pager" data-i18n-aria-label="History pages" aria-label="History pages">
+      <button type="button" class="btn btn-ghost btn-sm" id="history-prev" data-i18n="Previous">Previous</button>
+      <span id="history-page" class="muted">Page 1 of 1</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="history-next" data-i18n="Next">Next</button>
+    </nav>
+  </section>
+
+  <div class="profile-grid">
+    <section class="card reveal" aria-labelledby="details-title">
+      <h2 id="details-title" data-i18n="Personal details">Personal details</h2>
+      <form id="name-form" class="auth-form" novalidate>
+        <div class="field">
+          <label for="name-input" data-i18n="Full name">Full name</label>
+          <input id="name-input" name="full_name" type="text" maxlength="80" required>
+        </div>
+        <div class="field">
+          <label for="email-display" data-i18n="Email">Email</label>
+          <input id="email-display" type="email" disabled>
+          <small class="field-hint" data-i18n="Email cannot be changed here.">Email cannot be changed here.</small>
+        </div>
+        <div id="name-feedback" class="alert hidden" role="status"></div>
+        <button type="submit" class="btn btn-primary" id="name-submit" data-i18n="Save name">Save name</button>
+      </form>
+    </section>
+
+    <section class="card reveal" aria-labelledby="password-title">
+      <h2 id="password-title" data-i18n="Change password">Change password</h2>
+      <form id="password-form" class="auth-form" novalidate>
+        <div class="field">
+          <label for="current-password" data-i18n="Current password">Current password</label>
+          <input id="current-password" name="current_password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="field">
+          <label for="new-password" data-i18n="New password">New password</label>
+          <input id="new-password" name="new_password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+          <small class="field-hint" data-i18n="At least 8 characters, with one letter and one number.">At least 8 characters, with one letter and one number.</small>
+        </div>
+        <div class="field">
+          <label for="confirm-password" data-i18n="Confirm new password">Confirm new password</label>
+          <input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" maxlength="128" required>
+        </div>
+        <div id="password-feedback" class="alert hidden" role="status"></div>
+        <button type="submit" class="btn btn-primary" id="password-submit" data-i18n="Update password">Update password</button>
+      </form>
+    </section>
+  </div>
+
+  <section class="card danger-card reveal" aria-labelledby="delete-title">
+    <h2 id="delete-title" data-i18n="Delete account">Delete account</h2>
+    <p class="muted" data-i18n="This permanently deletes your account and all of your prediction history. It cannot be undone.">This permanently deletes your account and all of your prediction history. It cannot be undone.</p>
+    <form id="delete-form" class="delete-form" novalidate>
+      <div class="field">
+        <label for="delete-password" data-i18n="Confirm with your password">Confirm with your password</label>
+        <input id="delete-password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <div id="delete-feedback" class="alert alert-error hidden" role="alert"></div>
+      <button type="submit" class="btn btn-danger" id="delete-submit" data-i18n="Delete my account">Delete my account</button>
+    </form>
+  </section>
+
+  <p class="page-disclaimer" data-i18n="{{ site.disclaimer }}">{{ site.disclaimer }}</p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/profile.js') }}" defer></script>
+{% endblock %}

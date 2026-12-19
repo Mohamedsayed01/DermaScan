@@ -1,0 +1,8 @@
+Flask==3.0.3
+Pillow==11.0.0
+numpy==2.1.3
+gradio_client>=1.5,<2
+gunicorn==23.0.0
+pytest==8.3.2
+# Add the libraries your .pkl model needs (for example scikit-learn or tensorflow),
+# pinned to the exact versions used when the model was saved.

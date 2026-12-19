@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DermaScan{% endblock %}</title>
+  <meta name="description" content="DermaScan is an AI skin screening assistant. Upload a photo for a clear, private first impression and general guidance. It is not a medical diagnosis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+  <!-- Loaded first and without defer: sets the page direction before paint -->
+  <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="Skip to content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="{{ url_for('index') }}" class="brand" data-i18n-aria-label="DermaScan home" aria-label="DermaScan home">
+        <span class="brand-mark"><i class="fa-solid fa-microscope" aria-hidden="true"></i></span>
+        <span>DermaScan</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n-aria-label="Open menu" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav id="site-nav" class="site-nav" data-i18n-aria-label="Main" aria-label="Main">
+        <a href="{{ url_for('index') }}" class="{{ 'active' if active == 'home' else '' }}" data-i18n="Home">Home</a>
+        <a href="{{ url_for('how_it_works') }}" class="{{ 'active' if active == 'how' else '' }}" data-i18n="How It Works">How It Works</a>
+        <a href="{{ url_for('about') }}" class="{{ 'active' if active == 'about' else '' }}" data-i18n="About">About</a>
+        {% if current_user %}
+          <a href="{{ url_for('profile.profile_page') }}" class="{{ 'active' if active == 'profile' else '' }}" data-i18n="My Profile">My Profile</a>
+          <a href="{{ url_for('analyze') }}" class="btn btn-primary btn-sm" data-i18n="Analyze Your Skin">Analyze Your Skin</a>
+          <button type="button" class="btn btn-ghost btn-sm nav-logout" data-logout data-i18n="Log out">Log out</button>
+        {% else %}
+          <a href="{{ url_for('auth.login_page') }}" class="{{ 'active' if active == 'login' else '' }}" data-i18n="Log in">Log in</a>
+          <a href="{{ url_for('auth.signup_page') }}" class="btn btn-primary btn-sm" data-i18n="Create account">Create account</a>
+        {% endif %}
+        <button type="button" class="lang-toggle" data-lang-toggle>العربية</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="{{ url_for('index') }}" class="brand"><span class="brand-mark"><i class="fa-solid fa-microscope" aria-hidden="true"></i></span><span>DermaScan</span></a>
+        <p class="footer-note" data-i18n="An AI skin screening assistant that gives a clear, private first impression. It never replaces a dermatologist.">An AI skin screening assistant that gives a clear, private first impression. It never replaces a dermatologist.</p>
+      </div>
+      <div>
+        <h4 data-i18n="Explore">Explore</h4>
+        <ul>
+          <li><a href="{{ url_for('index') }}" data-i18n="Home">Home</a></li>
+          <li><a href="{{ url_for('analyze') }}" data-i18n="Analyze Your Skin">Analyze Your Skin</a></li>
+          <li><a href="{{ url_for('how_it_works') }}" data-i18n="How It Works">How It Works</a></li>
+          <li><a href="{{ url_for('about') }}" data-i18n="About">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="Important">Important</h4>
+        <p class="footer-note" data-i18n="{{ site.disclaimer }}">{{ site.disclaimer }}</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">&copy; <span data-year></span> DermaScan &middot; <span data-i18n="For screening purposes only">For screening purposes only</span></div>
+  </footer>
+
+  <!-- AI skin-health assistant -->
+  <button type="button" class="chat-launcher" id="chat-launcher" aria-controls="chat-panel" aria-expanded="false" data-i18n-aria-label="Open the skin health assistant" aria-label="Open the skin health assistant">
+    <span class="chat-launcher-icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+    <span class="chat-launcher-label" data-i18n="Ask AI">Ask AI</span>
+  </button>
+
+  <section class="chat-panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" hidden>
+    <header class="chat-head">
+      <div class="chat-id">
+        <span class="chat-avatar"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+        <div>
+          <strong id="chat-title" data-i18n="DermaScan Assistant">DermaScan Assistant</strong>
+          <span class="chat-status"><span class="chat-online" aria-hidden="true"></span> <span data-i18n="Skin health questions only">Skin health questions only</span></span>
+        </div>
+      </div>
+      <button type="button" class="chat-icon-btn" id="chat-close" data-i18n-aria-label="Close the assistant" aria-label="Close the assistant"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite">
+      <div class="chat-row bot">
+        <span class="chat-mini-avatar" aria-hidden="true"><i class="fa-solid fa-robot"></i></span>
+        <div class="chat-msg bot"><p data-i18n="Hello. I can answer general questions about skin health and explain how DermaScan works. What would you like to know?">Hello. I can answer general questions about skin health and explain how DermaScan works. What would you like to know?</p></div>
+      </div>
+    </div>
+
+    {% if current_user %}
+    <form class="chat-form" id="chat-form" autocomplete="off">
+      <label class="sr-only" for="chat-input" data-i18n="Your question">Your question</label>
+      <textarea id="chat-input" rows="1" maxlength="1000" placeholder="Ask about skin health…" data-i18n-placeholder="Ask about skin health…"></textarea>
+      <button type="submit" class="chat-send" id="chat-send" data-i18n-aria-label="Send message" aria-label="Send message"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+    </form>
+    {% else %}
+    <div class="chat-lock">
+      <span class="chat-lock-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+      <p data-i18n="Sign in to chat with the DermaScan Assistant.">Sign in to chat with the DermaScan Assistant.</p>
+      <div class="chat-lock-actions">
+        <a href="{{ url_for('auth.login_page') }}" class="btn btn-ghost btn-sm" data-i18n="Log in">Log in</a>
+        <a href="{{ url_for('auth.signup_page') }}" class="btn btn-primary btn-sm" data-i18n="Create account">Create account</a>
+      </div>
+    </div>
+    {% endif %}
+    <p class="chat-foot" data-i18n="General information only. Not a diagnosis. Consult a doctor for medical advice.">General information only. Not a diagnosis. Consult a doctor for medical advice.</p>
+  </section>
+
+  <script src="{{ url_for('static', filename='js/api.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/chatbot.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

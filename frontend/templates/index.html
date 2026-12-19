@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block title %}DermaScan · AI Skin Screening{% endblock %}
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> <span data-i18n="AI skin screening">AI skin screening</span></span>
+      <h1 data-i18n-html='Clarity about your skin, <span class="accent">in a few seconds.</span>'>Clarity about your skin, <span class="accent">in a few seconds.</span></h1>
+      <p class="lead" data-i18n="Upload a photo of the area you are concerned about. DermaScan gives you a clear first impression, an honest confidence level, and general guidance on what to do next.">Upload a photo of the area you are concerned about. DermaScan gives you a clear first impression, an honest confidence level, and general guidance on what to do next.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="{{ url_for('analyze') }}"><span data-i18n="Analyze your skin">Analyze your skin</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn btn-ghost btn-lg" href="{{ url_for('how_it_works') }}" data-i18n="See how it works">See how it works</a>
+      </div>
+      <ul class="hero-points">
+        <li><i class="fa-solid fa-lock" aria-hidden="true"></i> <span data-i18n="Images are never stored">Images are never stored</span></li>
+        <li><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> <span data-i18n="Honest about uncertainty">Honest about uncertainty</span></li>
+        <li><i class="fa-solid fa-user-doctor" aria-hidden="true"></i> <span data-i18n="Points you to a doctor">Points you to a doctor</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-visual reveal" aria-hidden="true">
+      <div class="mock">
+        <div class="mock-bar"><span></span><span></span><span></span></div>
+        <div class="mock-body">
+          <div class="mock-photo">
+            <div class="mock-blob"></div>
+            <div class="mock-scan"></div>
+            <span class="mock-corner tl"></span><span class="mock-corner tr"></span>
+            <span class="mock-corner bl"></span><span class="mock-corner br"></span>
+          </div>
+          <ul class="mock-steps">
+            <li class="done"><i class="fa-solid fa-check"></i> <span data-i18n="Image received">Image received</span></li>
+            <li class="done"><i class="fa-solid fa-check"></i> <span data-i18n="Quality checked">Quality checked</span></li>
+            <li class="active"><i class="fa-solid fa-circle-notch fa-spin"></i> <span data-i18n="Analyzing">Analyzing</span></li>
+            <li><i class="fa-regular fa-circle"></i> <span data-i18n="Guidance ready">Guidance ready</span></li>
+          </ul>
+        </div>
+        <div class="mock-chip"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="Processed in memory">Processed in memory</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker" data-i18n="Why DermaScan">Why DermaScan</span>
+      <h2 data-i18n="Built for clarity, not guesswork">Built for clarity, not guesswork</h2>
+      <p data-i18n="A calm, focused tool that tells you what it sees, how sure it is, and what to do next.">A calm, focused tool that tells you what it sees, how sure it is, and what to do next.</p>
+    </div>
+
+    <div class="bento">
+      <article class="card bento-card bento-lg reveal">
+        <span class="icon-tile"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+        <h3 data-i18n="Results in seconds">Results in seconds</h3>
+        <p data-i18n="Upload a photo from any modern browser or phone. Analysis runs immediately, with no installation and no waiting list.">Upload a photo from any modern browser or phone. Analysis runs immediately, with no installation and no waiting list.</p>
+      </article>
+      <article class="card bento-card bento-sm reveal">
+        <span class="icon-tile"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span>
+        <h3 data-i18n="Confidence you can read">Confidence you can read</h3>
+        <p data-i18n="Every result shows how certain the model is. Low-confidence answers are flagged instead of presented as fact.">Every result shows how certain the model is. Low-confidence answers are flagged instead of presented as fact.</p>
+      </article>
+      <article class="card bento-card bento-sm reveal">
+        <span class="icon-tile"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>
+        <h3 data-i18n="Private by design">Private by design</h3>
+        <p data-i18n="Photos are processed in memory and never saved. Your history is yours to view or delete at any time.">Photos are processed in memory and never saved. Your history is yours to view or delete at any time.</p>
+      </article>
+      <article class="card bento-card bento-lg reveal">
+        <span class="icon-tile"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></span>
+        <h3 data-i18n="General guidance, always with a next step">General guidance, always with a next step</h3>
+        <p data-i18n="Each result comes with simple, non-prescriptive lifestyle advice and a clear reminder to consult a qualified dermatologist for anything that concerns you.">Each result comes with simple, non-prescriptive lifestyle advice and a clear reminder to consult a qualified dermatologist for anything that concerns you.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker" data-i18n="The process">The process</span>
+      <h2 data-i18n="From photo to guidance in three steps">From photo to guidance in three steps</h2>
+      <p data-i18n="No medical knowledge needed. Just a clear photo and a moment.">No medical knowledge needed. Just a clear photo and a moment.</p>
+    </div>
+    <ol class="flow">
+      <li class="flow-step reveal">
+        <span class="flow-num">1</span>
+        <h3 data-i18n="Upload a photo">Upload a photo</h3>
+        <p data-i18n="Choose a clear, well-lit JPEG or PNG of the area, up to 5 MB.">Choose a clear, well-lit JPEG or PNG of the area, up to 5 MB.</p>
+      </li>
+      <li class="flow-step reveal">
+        <span class="flow-num">2</span>
+        <h3 data-i18n="We analyze it">We analyze it</h3>
+        <p data-i18n="The image is checked and analyzed in memory. Nothing is written to disk.">The image is checked and analyzed in memory. Nothing is written to disk.</p>
+      </li>
+      <li class="flow-step reveal">
+        <span class="flow-num">3</span>
+        <h3 data-i18n="Review your result">Review your result</h3>
+        <p data-i18n="See the finding, how confident the model is, and general guidance for next steps.">See the finding, how confident the model is, and general guidance for next steps.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Understanding skin -->
+<section class="section">
+  <div class="container split">
+    <div class="split-copy reveal">
+      <span class="kicker" data-i18n="About skin changes">About skin changes</span>
+      <h2 data-i18n="Noticing a change is the first step">Noticing a change is the first step</h2>
+      <p data-i18n="Skin changes are common, and many of them are harmless. But some look similar to one another, and appearance alone is rarely enough to be sure what is happening.">Skin changes are common, and many of them are harmless. But some look similar to one another, and appearance alone is rarely enough to be sure what is happening.</p>
+      <p data-i18n="DermaScan is designed to help you organise that first observation. It gives you a clear starting point for a conversation with a doctor, not a conclusion.">DermaScan is designed to help you organise that first observation. It gives you a clear starting point for a conversation with a doctor, not a conclusion.</p>
+      <a class="btn btn-outline" href="{{ url_for('about') }}"><span data-i18n="Learn about DermaScan">Learn about DermaScan</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <ul class="principles reveal">
+      <li><i class="fa-solid fa-eye" aria-hidden="true"></i><div><strong data-i18n="Observe">Observe</strong><span data-i18n="Take a clear, well-lit photo of the area in question.">Take a clear, well-lit photo of the area in question.</span></div></li>
+      <li><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i><div><strong data-i18n="Screen">Screen</strong><span data-i18n="Get a first impression and a confidence level.">Get a first impression and a confidence level.</span></div></li>
+      <li><i class="fa-solid fa-stethoscope" aria-hidden="true"></i><div><strong data-i18n="Consult">Consult</strong><span data-i18n="Bring the result to a qualified doctor who can examine you.">Bring the result to a qualified doctor who can examine you.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-soft">
+  <div class="container narrow">
+    <div class="section-head reveal">
+      <span class="kicker" data-i18n="Questions">Questions</span>
+      <h2 data-i18n="Frequently asked">Frequently asked</h2>
+    </div>
+    <div class="faq reveal">
+      <details open>
+        <summary data-i18n="Is DermaScan a diagnosis?">Is DermaScan a diagnosis?</summary>
+        <p data-i18n="No. DermaScan is a screening assistant. It offers a first impression and general guidance, but it cannot diagnose a condition. Only a qualified doctor can examine you and make a diagnosis.">No. DermaScan is a screening assistant. It offers a first impression and general guidance, but it cannot diagnose a condition. Only a qualified doctor can examine you and make a diagnosis.</p>
+      </details>
+      <details>
+        <summary data-i18n="Do you store my photos?">Do you store my photos?</summary>
+        <p data-i18n="No. Photos are analyzed in memory and never saved. Only the result, its confidence, and basic details such as image size are kept in your history, and you can delete them at any time.">No. Photos are analyzed in memory and never saved. Only the result, its confidence, and basic details such as image size are kept in your history, and you can delete them at any time.</p>
+      </details>
+      <details>
+        <summary data-i18n="Do I need an account?">Do I need an account?</summary>
+        <p data-i18n="Yes, a free account is required to analyze an image. It lets you keep a private history of your results and manage your profile.">Yes, a free account is required to analyze an image. It lets you keep a private history of your results and manage your profile.</p>
+      </details>
+      <details>
+        <summary data-i18n="What if the result is uncertain?">What if the result is uncertain?</summary>
+        <p data-i18n="When the model is not confident enough, DermaScan says so and does not present a conclusion. Try a clearer photo, and consult a doctor if the change concerns you.">When the model is not confident enough, DermaScan says so and does not present a conclusion. Try a clearer photo, and consult a doctor if the change concerns you.</p>
+      </details>
+      <details>
+        <summary data-i18n="Can DermaScan replace a visit to the doctor?">Can DermaScan replace a visit to the doctor?</summary>
+        <p data-i18n="No. Always seek professional medical advice for any skin concern, especially if it changes, spreads, bleeds, or causes pain or discomfort.">No. Always seek professional medical advice for any skin concern, especially if it changes, spreads, bleeds, or causes pain or discomfort.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Disclaimer -->
+<section class="section-tight">
+  <div class="container">
+    <div class="disclaimer-band reveal">
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+      <div>
+        <strong data-i18n="Medical disclaimer">Medical disclaimer</strong>
+        <p data-i18n="{{ site.disclaimer }}">{{ site.disclaimer }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Closing CTA -->
+<section class="container section-tight">
+  <div class="cta-band reveal">
+    <span class="kicker kicker-light" data-i18n="Get started">Get started</span>
+    <h2 data-i18n="Start with a clear photo">Start with a clear photo</h2>
+    <p data-i18n="Create a free account and get a first impression of your skin in under a minute.">Create a free account and get a first impression of your skin in under a minute.</p>
+    <div class="cta-actions">
+      <a class="btn btn-light btn-lg" href="{{ url_for('analyze') }}" data-i18n="Analyze your skin">Analyze your skin</a>
+      <a class="btn btn-ghost-light btn-lg" href="{{ url_for('auth.signup_page') }}" data-i18n="Create free account">Create free account</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

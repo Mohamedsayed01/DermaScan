@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Analyze Your Skin · DermaScan{% endblock %}
+{% block content %}
+{% set pct = (threshold * 100) | round | int %}
+<div id="analyze-app" class="container" data-max-bytes="{{ config.MAX_UPLOAD_BYTES }}" data-max-mb="{{ config.MAX_UPLOAD_MB }}">
+  <header class="page-head">
+    <h1 data-i18n="Skin analysis">Skin analysis</h1>
+    <p data-i18n="Upload a clear, well-lit photo of the affected area. You will get a preliminary screening result, not a diagnosis.">Upload a clear, well-lit photo of the affected area. You will get a preliminary screening result, not a diagnosis.</p>
+  </header>
+
+  <div class="analyze-grid">
+    <!-- Upload panel -->
+    <section class="panel" aria-labelledby="upload-title">
+      <h2 id="upload-title" class="panel-title" data-i18n="1. Choose an image">1. Choose an image</h2>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" data-i18n-aria-label="Upload a skin image. Drag and drop or press Enter to browse." aria-label="Upload a skin image. Drag and drop or press Enter to browse.">
+        <div id="dz-empty" class="dz-empty">
+          <i class="fa-solid fa-cloud-arrow-up dz-icon" aria-hidden="true"></i>
+          <h3 data-i18n="Drag and drop your image here">Drag and drop your image here</h3>
+          <p data-i18n="JPEG or PNG, up to {mb} MB" data-i18n-args='{"mb": {{ config.MAX_UPLOAD_MB }}}'>JPEG or PNG, up to {{ config.MAX_UPLOAD_MB }} MB</p>
+          <div class="dz-actions">
+            <button type="button" id="browse-btn" class="btn btn-outline"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> <span data-i18n="Browse files">Browse files</span></button>
+            <button type="button" id="camera-btn" class="btn btn-primary"><i class="fa-solid fa-camera" aria-hidden="true"></i> <span data-i18n="Use camera">Use camera</span></button>
+          </div>
+        </div>
+        <div id="preview-wrap" class="dz-preview hidden">
+          <img id="preview-img" alt="Preview of the selected skin image" data-i18n-alt="Preview of the selected skin image">
+        </div>
+      </div>
+
+      <input id="file-input" type="file" accept="image/jpeg,image/png" hidden>
+
+      <div id="file-info" class="file-info hidden">
+        <dl class="file-meta">
+          <dt data-i18n="Name">Name</dt><dd id="file-name">&ndash;</dd>
+          <dt data-i18n="Size">Size</dt><dd id="file-size">&ndash;</dd>
+          <dt data-i18n="Type">Type</dt><dd id="file-type">&ndash;</dd>
+          <dt data-i18n="Dimensions">Dimensions</dt><dd id="file-dims">&ndash;</dd>
+        </dl>
+        <div class="file-actions">
+          <button type="button" id="replace-btn" class="btn btn-ghost btn-sm"><i class="fa-solid fa-rotate" aria-hidden="true"></i> <span data-i18n="Replace">Replace</span></button>
+          <button type="button" id="remove-btn" class="btn btn-text btn-sm"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> <span data-i18n="Remove">Remove</span></button>
+        </div>
+      </div>
+
+      <div id="upload-error" class="alert alert-error hidden" role="alert"></div>
+
+      <button type="button" id="analyze-btn" class="btn btn-primary btn-lg btn-block" disabled>
+        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> <span data-i18n="Analyze image">Analyze image</span>
+      </button>
+      <p class="privacy-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> <span data-i18n="Your image is processed in memory and is never stored.">Your image is processed in memory and is never stored.</span></p>
+    </section>
+
+    <!-- Result panel -->
+    <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
+      <h2 id="result-title" class="panel-title" data-i18n="2. Your result">2. Your result</h2>
+
+      <div id="idle-state" class="state state-idle">
+        <i class="fa-solid fa-image dz-icon" aria-hidden="true"></i>
+        <p data-i18n="Your result will appear here once you analyze an image.">Your result will appear here once you analyze an image.</p>
+      </div>
+
+      <div id="loading-state" class="state state-loading hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="loading-text" data-i18n="Analyzing your image…">Analyzing your image…</p>
+      </div>
+
+      <div id="result-state" class="state result-state hidden">
+        <span class="badge"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span data-i18n="Preliminary result">Preliminary result</span></span>
+        <h3 id="result-label" class="result-title"></h3>
+        <div class="confidence-row">
+          <span data-i18n="Confidence">Confidence</span>
+          <span id="result-confidence" class="confidence-value">0%</span>
+        </div>
+        <div class="bar" role="progressbar" data-i18n-aria-label="Model confidence" aria-label="Model confidence" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="result-bar" class="bar-fill"></div>
+        </div>
+        <p id="result-desc" class="result-desc"></p>
+        <h4 class="rec-title" data-i18n="General lifestyle recommendations">General lifestyle recommendations</h4>
+        <ul id="result-recs" class="rec-list"></ul>
+        <p class="small-disclaimer" id="result-disclaimer"></p>
+        <div class="actions">
+          <a class="btn btn-ghost" href="{{ url_for('about') }}" data-i18n="Learn about limitations">Learn about limitations</a>
+          <button type="button" class="btn btn-primary" data-new-analysis data-i18n="New analysis">New analysis</button>
+        </div>
+      </div>
+
+      <div id="low-state" class="state low-state hidden">
+        <span class="badge badge-warn"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> <span data-i18n="Uncertain result">Uncertain result</span></span>
+        <h3 class="result-title" data-i18n="We can't give a reliable result">We can't give a reliable result</h3>
+        <p><span data-i18n="The model's confidence is">The model's confidence is</span> <strong id="low-confidence">0%</strong>, <span data-i18n="below our {pct}% reliability threshold. The image may be unclear or may not show a supported condition." data-i18n-args='{"pct": {{ pct }}}'>below our {{ pct }}% reliability threshold. The image may be unclear or may not show a supported condition.</span></p>
+        <div class="alert alert-warn">
+          <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
+          <span data-i18n="Please consult a qualified dermatologist about any skin change that concerns you.">Please consult a qualified dermatologist about any skin change that concerns you.</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-new-analysis data-i18n="Try another image">Try another image</button>
+        </div>
+      </div>
+
+      <div id="error-state" class="state error-state hidden">
+        <div class="alert alert-error" role="alert">
+          <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+          <span id="error-message"></span>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="retry-btn" data-i18n="Try again">Try again</button>
+          <a class="btn btn-primary hidden" id="error-login" href="{{ url_for('auth.login_page', next='/analyze') }}" data-i18n="Sign in">Sign in</a>
+          <button type="button" class="btn btn-ghost" data-new-analysis data-i18n="Choose another image">Choose another image</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <p class="page-disclaimer" data-i18n="{{ site.disclaimer }}">{{ site.disclaimer }}</p>
+</div>
+
+<!-- Camera capture -->
+<div id="camera-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="camera-title" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="camera-title" class="panel-title" data-i18n="Take a photo">Take a photo</h2>
+      <button type="button" class="modal-close" id="camera-close" data-i18n-aria-label="Close camera" aria-label="Close camera"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="camera-stage">
+      <video id="camera-video" autoplay playsinline muted data-i18n-aria-label="Camera preview" aria-label="Camera preview"></video>
+      <div class="camera-guide" aria-hidden="true"></div>
+    </div>
+    <p id="camera-msg" class="camera-msg" aria-live="polite" data-i18n="Hold the camera steady, close to the skin, in good light.">Hold the camera steady, close to the skin, in good light.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="camera-cancel" data-i18n="Cancel">Cancel</button>
+      <button type="button" class="btn btn-primary" id="camera-capture" disabled><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> <span data-i18n="Capture">Capture</span></button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analysis.js') }}" defer></script>
+{% endblock %}
