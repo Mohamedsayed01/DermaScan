@@ -48,6 +48,15 @@ python app.py                      # http://127.0.0.1:5000
 
 On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`.
 
+### Run with Docker
+
+```bash
+docker build -t dermascan .
+docker run --env-file .env -p 8000:8000 dermascan     # http://127.0.0.1:8000
+```
+
+The container runs Gunicorn as a non-root user. Set `HSTS_ENABLED=1` and `SECRET_KEY` in `.env` when serving over HTTPS.
+
 ## Configuration
 
 All settings come from environment variables. A local `.env` file in the project root is loaded automatically. Real environment variables take precedence over it. **Never commit `.env`.**
@@ -56,7 +65,7 @@ All settings come from environment variables. A local `.env` file in the project
 |---|---|---|
 | `GEMINI_API_KEY` | Google Gemini key for the assistant. Without it, the chat returns "not configured". | empty |
 | `GEMINI_MODEL` | Gemini model name | `gemini-3.1-flash-lite` |
-| `INFERENCE_URL` | Gradio endpoint of the model service | the project's Hugging Face Space |
+| `INFERENCE_URL` | Gradio endpoint of the model service. Required for analysis; without it `/predict` returns "model not connected". | empty |
 | `INFERENCE_TOKEN` | Hugging Face token, needed if the model Space is private | empty |
 | `SECRET_KEY` | Session signing key. Set it in production so sessions survive restarts. | random per start |
 | `CONFIDENCE_THRESHOLD` | Minimum confidence for a definitive result | `0.60` |
@@ -75,7 +84,7 @@ python -c "import secrets; print(secrets.token_urlsafe(48))"
 The model runs in a separate Gradio app (see `hf_space_gradio/`). To deploy your own:
 
 1. Create a Gradio Space on Hugging Face and upload the contents of `hf_space_gradio/`, plus your trained `dermacheck_bundle.pkl` at the root of the Space.
-2. Set `INFERENCE_URL` to the Space URL (for example `https://<user>-<space>.hf.space`).
+2. Set `INFERENCE_URL` in `.env` to the Space URL (for example `https://<user>-<space>.hf.space`).
 3. If the Space is private, set `INFERENCE_TOKEN` to a read token.
 
 Model files (`*.pkl`, `*.pt`) are not stored in this repository.
@@ -97,6 +106,7 @@ DermaScan/
 ├── inference.py                # DermaCheck model wrapper (used by the model Space)
 ├── inference_server.py         # Optional self-hosted model server
 ├── requirements.txt
+├── Dockerfile                  # Container image (Gunicorn)
 ├── .env.example                # Template for local secrets (copy to .env)
 ├── backend/
 │   ├── routes/                 # auth, profile, prediction, chat blueprints
@@ -131,7 +141,11 @@ To report a vulnerability, please open a private security advisory on GitHub rat
 
 ## License
 
-Not yet specified. Add a `LICENSE` file before publishing if you want others to use or contribute to this code.
+Released under the [MIT License](LICENSE).
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, testing and pull request guidelines.
 
 ## Disclaimer
 

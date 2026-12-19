@@ -50,7 +50,7 @@ class Config:
     # DermaCheck bundle (dermacheck_bundle.pkl or .pt, saved by torch). See model_service.py
     MODEL_PATH = Path(os.environ.get("MODEL_PATH", BASE_DIR / "model" / "dermacheck_bundle.pkl"))
     # Optional: run the model on another machine (inference_server.py). Leave empty to run it locally.
-    INFERENCE_URL = os.environ.get("INFERENCE_URL", "https://mez01-dermascan.hf.space")
+    INFERENCE_URL = os.environ.get("INFERENCE_URL", "")  # set to the model Space URL; empty means analysis is unavailable
     INFERENCE_TOKEN = os.environ.get("INFERENCE_TOKEN", "")
     # Must match the output order of the trained model
     CLASS_LABELS = ["Acne", "Eczema", "Psoriasis"]

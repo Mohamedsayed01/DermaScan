@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+.venv
+venv
+instance
+__pycache__
+*.py[cod]
+.pytest_cache
+*.pkl
+*.pt
+*.db
